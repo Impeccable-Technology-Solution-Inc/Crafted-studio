@@ -40,12 +40,12 @@ export const social = [
   },
 ] as const;
 
-/** Socials shown on each team card — a shorter set than the footer's. */
-export const teamSocial = [
-  { label: "Facebook", href: "#", icon: "fa-brands fa-facebook-f" },
-  { label: "X", href: "#", icon: "fa-brands fa-x-twitter" },
-  { label: "Instagram", href: "#", icon: "fa-brands fa-instagram" },
-] as const;
+/*
+ * `teamSocial` lived here: Facebook, X and Instagram icons on every barber's
+ * card, all three pointing at "#". Three dead links per barber is worse than
+ * none, and the shop has one real account, which the footer already carries.
+ * Give each barber their own handle and this can come back per-person.
+ */
 
 export const nav = [
   { label: "Home", href: "/", section: "#section-intro" },
@@ -172,31 +172,20 @@ export const featuredServices = [
 }));
 
 /**
- * Not rendered anywhere at the moment: the names and the photographs are both
- * the template's, and dummy barbers on a real shop's site are worse than no
- * barbers at all. Kept, with TeamSection and TeamCard, so putting the real
- * team back is a matter of swapping these entries and their images and
- * re-mounting the section — see TeamSection for where it came out.
+ * The shop's real barbers, replacing the template's invented Sam, Leo and Max.
+ *
+ * No portraits yet, and deliberately so. The photographs the shop sent include
+ * exactly one barber, and nothing in them says which of these two men it is —
+ * guessing would put a real person's name under a stranger's face on a public
+ * site. `initials` drives a monogram tile instead; add `image` to an entry (and
+ * teach TeamCard to prefer it) once each barber's own photo arrives.
+ *
+ * Roles are what the shop gave us. "Master Barber" and "Fade Specialist" were
+ * the template's inventions, so neither is claimed here.
  */
 export const team = [
-  {
-    name: "Sam",
-    role: "Master Barber",
-    image: "/images/team/1.webp",
-    hoverImage: "/images/team/1-hover.webp",
-  },
-  {
-    name: "Leo",
-    role: "Fade Specialist",
-    image: "/images/team/2.webp",
-    hoverImage: "/images/team/2-hover.webp",
-  },
-  {
-    name: "Max",
-    role: "Beard Grooming Expert",
-    image: "/images/team/3.webp",
-    hoverImage: "/images/team/3-hover.webp",
-  },
+  { name: "Mekhi Catipon", role: "Barber", initials: "MC" },
+  { name: "Akash Anand", role: "Barber", initials: "AA" },
 ] as const;
 
 export const testimonials = [
@@ -253,12 +242,27 @@ export const testimonials = [
 /** The four testimonials the homepage shows, from the six written below. */
 export const homeTestimonials = testimonials.slice(0, 4);
 
+/**
+ * The shop's own work, sent by the salon — these replace the template's stock
+ * photography, which showed a different shop entirely.
+ *
+ * They are phone photos taken at the chair, so they are portrait and all of a
+ * size; the grid gives every tile the same width and lets the height follow,
+ * which suits them better than the mixed landscape crops that were here.
+ * Served as JPEG rather than WebP: next/image re-encodes to AVIF/WebP on the
+ * way out (see next.config.ts), so the source format costs nothing.
+ */
 export const gallery = [
-  { src: "/images/gallery/1.webp", alt: "Classic haircut finish", width: 1920, height: 1280 },
-  { src: "/images/gallery/2.webp", alt: "Beard grooming detail", width: 1280, height: 1800 },
-  { src: "/images/gallery/3.webp", alt: "Skin fade in progress", width: 1920, height: 1280 },
-  { src: "/images/gallery/4.webp", alt: "Barbershop interior", width: 1920, height: 1280 },
-  { src: "/images/gallery/5.webp", alt: "Hot towel shave", width: 1920, height: 1280 },
+  { src: "/images/gallery/work-1.jpg", alt: "Textured crop with a tapered back", width: 850, height: 1527 },
+  { src: "/images/gallery/work-2.jpg", alt: "Textured fringe and a tapered neckline", width: 850, height: 1516 },
+  { src: "/images/gallery/work-3.jpg", alt: "Mid-length layered cut with a soft taper", width: 851, height: 1522 },
+  { src: "/images/gallery/work-4.jpg", alt: "Low fade with a sharp line-up", width: 850, height: 1529 },
+  { src: "/images/gallery/work-5.jpg", alt: "Layered cut with a shaped full beard", width: 850, height: 1516 },
+  { src: "/images/gallery/work-6.jpg", alt: "Short textured crop", width: 850, height: 1518 },
+  // Two shop shots rather than cuts. The alt text names nobody on purpose: the
+  // batch did not say which barber is in the first, and a caption is a claim.
+  { src: "/images/gallery/shop-1.jpg", alt: "A barber on the floor at Crafted Studio", width: 1536, height: 2048 },
+  { src: "/images/gallery/shop-2.jpg", alt: "The AK Blendz station sign", width: 1536, height: 2048 },
 ] as const;
 
 export const hours = [

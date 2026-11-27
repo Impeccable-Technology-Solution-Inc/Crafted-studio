@@ -36,7 +36,7 @@ export const serviceMenu: MenuCategory[] = [
       },
       {
         "name": "Fade Haircut",
-        "price": "$47",
+        "price": "$50",
         "duration": "45 min"
       },
       {
@@ -76,7 +76,7 @@ export const serviceMenu: MenuCategory[] = [
       },
       {
         "name": "Beard Shave",
-        "price": "$45",
+        "price": "$50",
         "duration": "45 min"
       },
       {
@@ -206,7 +206,7 @@ export const featuredServices: FeaturedService[] = [
   {
     "number": "02",
     "name": "Fade Haircut",
-    "price": "$47",
+    "price": "$50",
     "duration": "45 min",
     "blurb": "",
     "image": "/images/services/3.webp"
@@ -266,5 +266,5 @@ export const contact = {
   "line1": "2003-1480 Dakota Street",
   "line2": "Winnipeg, Manitoba R2N 3Y7",
   "email": "crafted.studio@outlook.com",
-  "phone": "(204) 952-4150"
+  "phone": "(204) 253-4150"
 };
