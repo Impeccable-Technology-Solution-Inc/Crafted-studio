@@ -1,13 +1,15 @@
 # Deploying to Vercel
 
-Next.js 16 on Vercel needs no adapter or `vercel.json` — the framework is detected
-automatically. Everything below is one-time setup.
+Next.js 16 on Vercel needs no adapter and no `vercel.json` — the framework is
+detected automatically. There is no database, no admin panel and no API to
+configure: the site is a set of static pages built from files in the repo, and
+booking happens in Phorest, off-site. Setup is correspondingly short.
 
 ---
 
 ## 1. Push to GitHub
 
-The repo already points at `github.com/aprita-stack/Crafted-studio`:
+The repo lives at `github.com/Impeccable-Technology-Solution-Inc/Crafted-studio`.
 
 ```bash
 git push origin main
@@ -16,66 +18,41 @@ git push origin main
 ## 2. Import into Vercel
 
 1. Go to **vercel.com/new**
-2. Pick the `Crafted-studio` repo
-3. Leave every build setting on the default — Vercel detects Next.js and gets it
-   right. Do **not** override the build command or output directory. `npm run
-   build` runs `prisma generate` first, which is what regenerates the client
-   into `src/generated` (gitignored on purpose).
-4. Add the environment variables below **before** clicking Deploy. Without
-   `DATABASE_URL` and `AUTH_SECRET` the build still succeeds, but every admin
-   page and any route that touches the database fails at request time.
+2. Pick `Impeccable-Technology-Solution-Inc/Crafted-studio`. If the org's repos
+   are not listed, the Vercel GitHub app has not been granted access to the
+   org — do that first, in GitHub under **Settings → Applications**.
+3. Leave every build setting on the default. Vercel detects Next.js and gets it
+   right; do **not** override the build command or the output directory.
+4. Deploy. No environment variable is required for the build or for the site to
+   serve correctly — see below for the one that is worth setting.
+
+**If the project already exists but has stopped deploying,** check which repo it
+is connected to. This project was transferred from a personal account to the
+organisation, and a Vercel project still pointing at the old personal repo keeps
+building the last commit it ever saw. **Project → Settings → Git** shows the
+connected repository; reconnect it to the org repo.
 
 ## 3. Environment variables
 
-Add these in **Project → Settings → Environment Variables**, scoped to
-Production, Preview and Development.
+Exactly one, and the site builds and runs without it:
 
-### Required
+| Variable               | Effect while unset                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | `metadataBase` falls back to `http://localhost:3000`, so canonical URLs and Open Graph image links point at localhost — link previews and `rel=canonical` break. Set it to the real origin in Production, no trailing slash. |
 
-| Variable       | Value                                                        |
-| -------------- | ------------------------------------------------------------ |
-| `DATABASE_URL` | Neon connection string. Use the **pooled** host — the one containing `-pooler` — or serverless will exhaust the connection limit. |
-| `AUTH_SECRET`  | Signs the admin session cookie. 32+ random characters. Generate with `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"` |
+Set it in **Project → Settings → Environment Variables**. Nothing secret lives
+in this project, but `.env*` is gitignored regardless (except `.env.example`).
 
-### Optional — each degrades cleanly while unset
-
-| Variable                             | Effect while unset                              |
-| ------------------------------------ | ----------------------------------------------- |
-| `RESEND_API_KEY`                     | `/api/booking` returns 503 and the form shows the "please call us instead" fallback |
-| `BOOKING_TO_EMAIL`                   | Same as above — where booking notifications land |
-| `BOOKING_FROM_EMAIL`                 | Same as above. Must be on a domain verified in Resend, or Resend rejects the send |
-| `STRIPE_SECRET_KEY`                  | Admin → Settings → Payments reports "not configured"; no checkout |
-| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Same as above                                    |
-| `STRIPE_WEBHOOK_SECRET`              | Stripe webhooks are rejected as unverified       |
-| `NEXT_PUBLIC_SITE_URL`               | Falls back to `http://localhost:3000`. Set it to the real origin in Production, no trailing slash, or Stripe redirects and `metadataBase` point at localhost |
-
-**Do not commit these to the repo.** `.env*` is gitignored (except
-`.env.example`); enter the real values in the Vercel dashboard only.
-
-## 4. Database migrations
-
-Vercel's build does **not** run migrations — `npm run build` only generates the
-client. Apply migrations against the production database yourself before the
-first deploy, and after any schema change:
-
-```bash
-npm run db:deploy
-```
-
-The first owner account comes from `npm run db:seed`, which reads
-`SEED_OWNER_EMAIL` and `SEED_OWNER_PASSWORD`. Those are seed-time only — they do
-not belong in Vercel.
-
-## 5. Custom domain
+## 4. Custom domain
 
 **Project → Settings → Domains** → add the domain, then point DNS at Vercel:
 
 - Apex (`shop.ca`): `A` record → `76.76.21.21`
 - Subdomain (`www.shop.ca`): `CNAME` → `cname.vercel-dns.com`
 
-Vercel issues the TLS certificate once DNS resolves. Verify the current DNS
-targets in Vercel's own instructions when you add the domain — they occasionally
-change.
+Vercel issues the TLS certificate once DNS resolves. Check the current DNS
+targets in Vercel's own instructions when you add the domain — they change
+occasionally.
 
 ---
 
@@ -83,22 +60,24 @@ change.
 
 **Node version.** Pinned to 22.x via `.nvmrc`. Vercel reads it.
 
-**Which routes are dynamic.** Every `/admin/*` route, `/api/booking` and the
-customer CSV export are server-rendered on demand; they read the database or the
-session cookie. The marketing pages and the four blog posts prerender as static.
-That split is visible in the build output.
+**Everything prerenders.** All 22 routes are static, including the four blog
+posts. Nothing is server-rendered per request, so there is no cold start and
+nothing to keep warm. That split is visible in the build output.
 
-**One Prisma client per process.** `src/lib/db.ts` creates the client lazily and
-caches it, because each `PrismaClient` opens its own pool and a cold Neon
-connection costs seconds. Don't construct one per request.
+**Content changes are code changes.** The service menu, prices, opening hours,
+address and phone number live in `src/lib/content.ts`; everything else a visitor
+reads is in `src/lib/site.ts`. Editing a price means a commit and a push — there
+is no admin panel to log into. That was a deliberate trade when the database
+came out: for a menu that changes a few times a year, a file is less machinery
+than a database for the same result.
 
-**Rate limiting is in-memory.** The limiter in `app/api/booking/route.ts` holds
-state per serverless instance, so it only blunts casual spam. If the form gets
-hit properly, swap it for Vercel KV or Upstash Redis — it's about ten lines.
+**Booking is off-site.** Every "Book" button is an external link to
+`site.bookingUrl` (Phorest). Nothing on this site takes a booking, so there is
+no form endpoint, no email provider and no payment keys to configure.
 
-**`prisma migrate status` may report P1001 locally.** The Prisma CLI's engine can
-fail to reach Neon over IPv6-only DNS even when the app connects fine through the
-`pg` driver adapter. If the app works, the database is reachable.
+**Preview deployments.** Every branch push gets its own URL — useful for showing
+the client a change before it goes live.
 
-**Preview deployments.** Every branch push gets its own URL. Useful for showing a
-client a change before it goes live.
+**If the live site looks out of date,** it is almost always the deploy rather
+than the code. Compare the commit shown in Vercel's deployment list against
+`git rev-parse HEAD` locally.
