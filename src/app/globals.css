@@ -140,6 +140,46 @@ footer address,
 }
 
 /* --------------------------------------------------
+ * Hero on a short viewport
+ *
+ * The hero prints two independent layers over one another: the shop blurb,
+ * vertically centred in a `.v-center` box that is `min-height: 100vh`, and the
+ * rotating headline with its CTA, absolutely positioned 10% up from the
+ * section's bottom edge. Neither layer knows the other exists, so as the
+ * viewport gets shorter the centred block reaches down into the pinned one and
+ * the two sets of text overlap.
+ *
+ * It starts at roughly 690px of viewport height. That is not an exotic size: a
+ * 1366x768 laptop, once the browser's own chrome is taken off, lands around
+ * 650px — comfortably inside the broken range. Measured 900px clear by 90,
+ * 760px clear by 34, 650px overlapping by 10, 449px overlapping by 102.
+ *
+ * Below the threshold the pinned block rejoins the normal flow and the two
+ * simply stack, with the section free to grow past the viewport instead of
+ * squeezing both into it. `.abs-center` carries a `translateX(-50%)` that
+ * applies to static elements too, so the transform has to be cleared as well
+ * as the positioning. The padding clears the (absolutely positioned) header.
+ *
+ * Scoped to the `.v-center > .abs.bottom-10` shape, which is HeroIntro's —
+ * the default homepage hero and the video one. The slider and static-image
+ * heroes lay their captions out differently and are left alone.
+ * -------------------------------------------------- */
+@media only screen and (max-height: 700px) {
+  #section-intro > .v-center {
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+    padding: 7rem 0 3rem;
+  }
+
+  #section-intro > .v-center > .abs.bottom-10 {
+    position: static;
+    transform: none;
+    margin-top: 2rem;
+  }
+}
+
+/* --------------------------------------------------
  * Elements the port renders as buttons
  *
  * Several things the template wrote as <a> or <input> are <button> here, because
