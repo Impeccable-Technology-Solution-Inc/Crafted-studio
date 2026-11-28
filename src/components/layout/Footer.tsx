@@ -127,8 +127,19 @@ export default async function Footer({ onepage = false }: { onepage?: boolean })
 
       <div className="subfooter">
         <div className="container">
-          <div className="row">
-            <div className="col-12 text-center">{`Copyright © ${new Date().getFullYear()} ${contact.name}. All Rights Reserved.`}</div>
+          <div className="row g-2 align-items-center">
+            <div className="col-md-6 text-center text-md-start">{`Copyright © ${new Date().getFullYear()} ${contact.name}. All Rights Reserved.`}</div>
+            <div className="col-md-6 text-center text-md-end">
+              Powered by{" "}
+              <a
+                href={site.poweredBy.href}
+                className="powered-by text-decoration-none"
+                target="_blank"
+                rel="noopener"
+              >
+                {site.poweredBy.name}
+              </a>
+            </div>
           </div>
         </div>
       </div>

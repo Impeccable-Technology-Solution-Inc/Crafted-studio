@@ -19,6 +19,8 @@ export const site = {
     line2: "Winnipeg, Manitoba R2N 3Y7",
   },
   copyright: "Copyright © 2026 Crafted Studio. All Rights Reserved.",
+  /** Site credit in the footer's bottom bar. */
+  poweredBy: { name: "Impeccable Technology Solutions Inc", href: "https://itsinc.ca/" },
 } as const;
 
 /**
