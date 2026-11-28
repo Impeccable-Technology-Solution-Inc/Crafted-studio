@@ -22,6 +22,27 @@ export const site = {
 } as const;
 
 /**
+ * The grand-opening announcement popup.
+ *
+ * `endsAt` is when it stops showing: the close of Sunday's hours in Winnipeg
+ * (6 PM CST = midnight UTC). After that the component renders nothing, so it
+ * does not need to be removed by hand the moment the day is over — though it is
+ * worth deleting with the next content change.
+ */
+export const grandOpening = {
+  /** Start of the day itself, Winnipeg time — switches the copy to "today". */
+  startsAt: "2026-11-29T00:00:00-06:00",
+  endsAt: "2026-11-29T18:00:00-06:00",
+  weekday: "Sunday",
+  day: "29",
+  month: "November",
+  hours: "10 AM – 6 PM",
+  body: "We're opening our doors on Dakota Street. Come see the shop, meet the barbers and be one of the first in the chair.",
+  directionsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Crafted+Studio+1480+Dakota+Street+Winnipeg+MB",
+} as const;
+
+/**
  * A `tel:` URI for a number written the way the shop writes it.
  *
  * RFC 3966 wants digits (and a leading +), not "(204) 952-4150" — the brackets

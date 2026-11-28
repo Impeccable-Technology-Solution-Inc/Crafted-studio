@@ -1,6 +1,7 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Preloader from "@/components/ui/Preloader";
+import GrandOpeningPopup from "@/components/ui/GrandOpeningPopup";
 import ScrollIndicator from "@/components/ui/ScrollIndicator";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import { getContact } from "@/lib/public-content";
@@ -18,6 +19,7 @@ export default async function MainLayout({ children }: { children: React.ReactNo
       <Header phone={phone} />
       <main>{children}</main>
       <Footer />
+      <GrandOpeningPopup />
     </SmoothScroll>
   );
 }
