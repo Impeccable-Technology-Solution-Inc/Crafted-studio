@@ -1,0 +1,116 @@
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgba(var(--primary-color-rgb), 0.25);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg-dark-2);
+  aspect-ratio: 9 / 16;
+  cursor: pointer;
+  transition: border-color 0.3s ease, transform 0.4s ease;
+}
+
+.tile:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-4px);
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 3px;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.tile:hover .video {
+  transform: scale(1.04);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(var(--bg-dark-1-rgb), 0.92) 100%);
+  pointer-events: none;
+}
+
+.play {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(var(--bg-dark-1-rgb), 0.6);
+  border: 1px solid rgba(var(--primary-color-rgb), 0.6);
+  backdrop-filter: blur(4px);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.play svg {
+  width: 14px;
+  height: 14px;
+  margin-left: 2px;
+  fill: var(--primary-color);
+  transition: fill 0.3s ease;
+}
+
+.tile:hover .play {
+  background: var(--primary-color);
+  transform: scale(1.1);
+}
+
+.tile:hover .play svg {
+  fill: var(--bg-dark-1);
+}
+
+.caption {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  font-family: var(--heading-font);
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: left;
+  color: #fff;
+}
+
+@media (max-width: 575px) {
+  .caption {
+    font-size: 13px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .play {
+    width: 32px;
+    height: 32px;
+    top: 8px;
+    right: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .video {
+    transition: none;
+  }
+
+  .tile:hover,
+  .tile:hover .video {
+    transform: none;
+  }
+}

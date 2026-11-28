@@ -280,10 +280,27 @@ export const gallery = [
   { src: "/images/gallery/work-4.jpg", alt: "Low fade with a sharp line-up", width: 850, height: 1529 },
   { src: "/images/gallery/work-5.jpg", alt: "Layered cut with a shaped full beard", width: 850, height: 1516 },
   { src: "/images/gallery/work-6.jpg", alt: "Short textured crop", width: 850, height: 1518 },
+  { src: "/images/gallery/work-7.jpg", alt: "Skin fade with a hard part and a textured top", width: 1170, height: 1560 },
   // Two shop shots rather than cuts. The alt text names nobody on purpose: the
   // batch did not say which barber is in the first, and a caption is a claim.
   { src: "/images/gallery/shop-1.jpg", alt: "A barber on the floor at Crafted Studio", width: 1536, height: 2048 },
   { src: "/images/gallery/shop-2.jpg", alt: "The AK Blendz station sign", width: 1536, height: 2048 },
+] as const;
+
+/**
+ * Short clips of finished cuts, shown under the photos on /gallery. Phone
+ * video from the chair, so portrait 9:16; re-encoded to 576×1024 H.264 with
+ * the audio stripped (it plays muted on a loop anyway). `poster` is a still
+ * from each clip so the grid paints before any video loads.
+ */
+export const galleryVideos = [
+  { src: "/videos/gallery/cut-1.mp4", poster: "/videos/gallery/cut-1.jpg", title: "Curly top with a low taper" },
+  { src: "/videos/gallery/cut-2.mp4", poster: "/videos/gallery/cut-2.jpg", title: "Classic taper, swept back" },
+  { src: "/videos/gallery/cut-3.mp4", poster: "/videos/gallery/cut-3.jpg", title: "Wavy flow with a taper" },
+  { src: "/videos/gallery/cut-4.mp4", poster: "/videos/gallery/cut-4.jpg", title: "Textured curls and a burst fade" },
+  { src: "/videos/gallery/cut-5.mp4", poster: "/videos/gallery/cut-5.jpg", title: "Textured crop with a taper" },
+  { src: "/videos/gallery/cut-6.mp4", poster: "/videos/gallery/cut-6.jpg", title: "Textured fringe with a low fade" },
+  { src: "/videos/gallery/cut-7.mp4", poster: "/videos/gallery/cut-7.jpg", title: "Textured crop with a drop taper" },
 ] as const;
 
 export const hours = [
