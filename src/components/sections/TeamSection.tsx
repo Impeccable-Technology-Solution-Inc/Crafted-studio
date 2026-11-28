@@ -6,8 +6,8 @@ import { team } from "@/lib/site";
  * The shop's barbers. Out of the site for a while, because the template's Sam,
  * Leo and Max were invented; back now that there are two real names to show.
  *
- * Two cards, not three, so the row is centred rather than left with a hole
- * where the template's third barber used to be.
+ * Four barbers, so the cards run four across on large screens and two by two
+ * below that, which leaves no half-empty row.
  */
 export default function TeamSection({
   withHeading = false,

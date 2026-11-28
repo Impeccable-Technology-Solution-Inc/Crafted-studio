@@ -209,6 +209,8 @@ export const featuredServices = [
 export const team = [
   { name: "Mekhi Catipon", role: "Barber", initials: "MC" },
   { name: "Akash Anand", role: "Barber", initials: "AA" },
+  { name: "Angelo Apale", role: "Barber", initials: "AA" },
+  { name: "Jessabelle Caraulia", role: "Barber", initials: "JC" },
 ] as const;
 
 export const testimonials = [
@@ -283,10 +285,18 @@ export const gallery = [
   { src: "/images/gallery/work-5.jpg", alt: "Layered cut with a shaped full beard", width: 850, height: 1516 },
   { src: "/images/gallery/work-6.jpg", alt: "Short textured crop", width: 850, height: 1518 },
   { src: "/images/gallery/work-7.jpg", alt: "Skin fade with a hard part and a textured top", width: 1170, height: 1560 },
-  // Two shop shots rather than cuts. The alt text names nobody on purpose: the
-  // batch did not say which barber is in the first, and a caption is a claim.
+  // Stills from the clips in `galleryVideos`, one per clip, so the cuts also
+  // show in this grid (and on the homepage, which has no video section).
+  { src: "/images/gallery/clip-1.jpg", alt: "Curly top with a low taper", width: 576, height: 1024 },
+  { src: "/images/gallery/clip-2.jpg", alt: "Classic taper, swept back", width: 576, height: 1024 },
+  { src: "/images/gallery/clip-3.jpg", alt: "Wavy flow with a taper", width: 576, height: 1024 },
+  { src: "/images/gallery/clip-4.jpg", alt: "Textured curls and a burst fade", width: 576, height: 1024 },
+  { src: "/images/gallery/clip-5.jpg", alt: "Textured crop with a taper", width: 576, height: 1024 },
+  { src: "/images/gallery/clip-6.jpg", alt: "Textured fringe with a low fade", width: 576, height: 1024 },
+  { src: "/images/gallery/clip-7.jpg", alt: "Textured crop with a drop taper", width: 576, height: 1024 },
+  // A shop shot rather than a cut. The alt text names nobody on purpose: the
+  // batch did not say which barber is in it, and a caption is a claim.
   { src: "/images/gallery/shop-1.jpg", alt: "A barber on the floor at Crafted Studio", width: 1536, height: 2048 },
-  { src: "/images/gallery/shop-2.jpg", alt: "The AK Blendz station sign", width: 1536, height: 2048 },
 ] as const;
 
 /**

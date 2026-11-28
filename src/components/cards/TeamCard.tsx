@@ -17,7 +17,7 @@ import { type TeamMember } from "@/lib/site";
  */
 export default function TeamCard({ member, delay = 0 }: { member: TeamMember; delay?: number }) {
   return (
-    <Reveal className="col-lg-4 col-md-6" delay={delay}>
+    <Reveal className="col-lg-3 col-md-6" delay={delay}>
       <article className="hover rounded-1 relative overflow-hidden text-light bg-dark-2 h-100">
         <div
           className="d-flex align-items-center justify-content-center"
@@ -32,8 +32,14 @@ export default function TeamCard({ member, delay = 0 }: { member: TeamMember; de
           </span>
         </div>
 
-        <div className="abs p-40 bottom-0 z-3 w-100 text-center">
-          <h3 className="fs-32 mb-0 lh-1">{member.name}</h3>
+        <div className="abs px-3 py-4 bottom-0 z-3 w-100 text-center">
+          <h3
+            className="mb-1 lh-1"
+            // Four across from lg up: sized so the longest name still fits a card.
+            style={{ fontSize: "clamp(20px, 1.7vw, 26px)", textWrap: "balance" }}
+          >
+            {member.name}
+          </h3>
           <div className="id-color">{member.role}</div>
         </div>
 
