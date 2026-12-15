@@ -124,16 +124,13 @@ export const serviceMenu: MenuCategory[] = [
     title: "Women's",
     items: [
       { name: "Haircut, Wash & Style", price: "From $45", duration: "1 hr" },
-      { name: "Bang Trim", price: "From $15", duration: "15 min" },
+      { name: "Bang Trim", price: "$20", duration: "15 min" },
     ],
   },
   {
     title: "Treatments",
     items: [
-      { name: "Keratin / Protein", price: "From $200", duration: "2 hr 30 min" },
-      { name: "Olaplex Treatment", price: "From $55" },
-      { name: "Permanent Straightening", price: "From $200" },
-      { name: "Women's Perm", price: "From $120", duration: "2 hr" },
+      { name: "Women's Perm", price: "From $200", duration: "2 hr" },
       { name: "Men's Perm", price: "$120", duration: "2 hr" },
       { name: "Men's Perm & Haircut", price: "$160", duration: "3 hr" },
     ],
@@ -142,7 +139,7 @@ export const serviceMenu: MenuCategory[] = [
     title: "Colour",
     items: [
       { name: "Colour Consultation", price: "Free", duration: "15 min" },
-      { name: "Root Touch-Up", price: "From $80", duration: "1 hr 30 min" },
+      { name: "Root Touch-Up", price: "From $150", duration: "1 hr 30 min" },
       { name: "Full Head Colour", price: "By consultation", duration: "1 hr 30 min" },
       { name: "Partial Highlights", price: "By consultation", duration: "3 hr" },
       { name: "Colour Correction", price: "By consultation", duration: "3 hr" },
@@ -197,21 +194,22 @@ export const featuredServices = [
 /**
  * The shop's real barbers, replacing the template's invented Sam, Leo and Max.
  *
- * No portraits yet, and deliberately so. The photographs the shop sent include
- * exactly one barber, and nothing in them says which of these two men it is —
- * guessing would put a real person's name under a stranger's face on a public
- * site. `initials` drives a monogram tile instead; add `image` to an entry (and
- * teach TeamCard to prefer it) once each barber's own photo arrives.
+ * The portraits are the shop's own, sent one file per person with the name
+ * written under each, so every face here is matched to its name by the shop
+ * and not by us. They are cropped to the card's 1122×1402. `initials` stays as
+ * the monogram TeamCard falls back to for an entry without an `image`.
  *
  * Roles are what the shop gave us. "Master Barber" and "Fade Specialist" were
- * the template's inventions, so neither is claimed here.
+ * the template's inventions, so neither is claimed here. Max Zhang arrived
+ * with the portraits and no role; "Barber" is assumed until the shop says.
  */
-export const team = [
-  { name: "Mekhi Catipon", role: "Barber", initials: "MC" },
-  { name: "Akash Anand", role: "Barber", initials: "AA" },
-  { name: "Angelo Apale", role: "Barber", initials: "AA" },
-  { name: "Jessabelle Caraulia", role: "Barber", initials: "JC" },
-] as const;
+export const team: readonly { name: string; role: string; initials: string; image?: string }[] = [
+  { name: "Mekhi Catipon", role: "Barber", initials: "MC", image: "/images/team/mekhi-catipon.jpg" },
+  { name: "Akash Anand", role: "Barber", initials: "AA", image: "/images/team/akash-anand.jpg" },
+  { name: "Angelo Apale", role: "Barber", initials: "AA", image: "/images/team/angelo-apale.jpg" },
+  { name: "Jessabelle Caraulia", role: "Barber", initials: "JC", image: "/images/team/jessabelle-caraulia.jpg" },
+  { name: "Max Zhang", role: "Barber", initials: "MZ", image: "/images/team/max-zhang.jpg" },
+];
 
 export const testimonials = [
   {
@@ -285,6 +283,10 @@ export const gallery = [
   { src: "/images/gallery/work-5.jpg", alt: "Layered cut with a shaped full beard", width: 850, height: 1516 },
   { src: "/images/gallery/work-6.jpg", alt: "Short textured crop", width: 850, height: 1518 },
   { src: "/images/gallery/work-7.jpg", alt: "Skin fade with a hard part and a textured top", width: 1170, height: 1560 },
+  { src: "/images/gallery/work-8.jpg", alt: "Textured mullet with a low taper", width: 850, height: 1386 },
+  { src: "/images/gallery/work-9.jpg", alt: "Curly fringe with a mid taper", width: 850, height: 1488 },
+  { src: "/images/gallery/work-10.jpg", alt: "Curly top with a burst fade", width: 850, height: 1345 },
+  { src: "/images/gallery/work-11.jpg", alt: "Side-swept cut with a faded, shaped beard", width: 850, height: 1139 },
   // Stills from the clips in `galleryVideos`, one per clip, so the cuts also
   // show in this grid (and on the homepage, which has no video section).
   { src: "/images/gallery/clip-1.jpg", alt: "Curly top with a low taper", width: 576, height: 1024 },
@@ -378,7 +380,7 @@ export const heroHeadlines = [
   "Classic Haircuts",
   "Fade Haircuts",
   "Colour & Balayage",
-  "Keratin Treatments",
+  "Men's & Women's Perms",
 ] as const;
 
 /**

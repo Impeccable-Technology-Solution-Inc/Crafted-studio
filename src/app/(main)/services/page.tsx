@@ -7,7 +7,7 @@ import BookingCta from "@/components/sections/BookingCta";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Men's and women's haircuts, fades, beard services, keratin and Olaplex treatments, perms and colour — the full price list for Crafted Studio in Winnipeg.",
+    "Men's and women's haircuts, fades, beard services, perms and colour — the full price list for Crafted Studio in Winnipeg.",
   alternates: { canonical: "/services" },
 };
 

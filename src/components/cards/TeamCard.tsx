@@ -1,19 +1,15 @@
+import Image from "next/image";
+
 import Reveal from "@/components/ui/Reveal";
 import { type TeamMember } from "@/lib/site";
 
 /**
  * A barber tile.
  *
- * The template's version stacked two portraits and cross-faded them on hover.
- * The shop has not sent a portrait per barber yet — and the one barber photo
- * in the batch is unattributed — so the tile carries a monogram on the shop's
- * dark ground instead of a face it cannot name. It is a deliberate placeholder,
- * not a broken image: square, centred, and the same shape a portrait will take.
- *
- * When the photographs arrive, give each `team` entry an `image` (and a
- * `hoverImage` if there are two) and render them here in place of the
- * monogram; the surrounding card is unchanged. The original is in the history
- * of the commit that replaced it.
+ * Shows the barber's portrait when the `team` entry has an `image`. An entry
+ * without one gets a monogram on the shop's dark ground instead — a deliberate
+ * placeholder, the same shape a portrait takes, for a barber whose photo has
+ * not arrived yet.
  */
 export default function TeamCard({ member, delay = 0 }: { member: TeamMember; delay?: number }) {
   return (
@@ -23,13 +19,25 @@ export default function TeamCard({ member, delay = 0 }: { member: TeamMember; de
           className="d-flex align-items-center justify-content-center"
           style={{ aspectRatio: "1122 / 1402" }}
         >
-          <span
-            className="id-color fw-bold lh-1 d-block"
-            style={{ fontSize: "clamp(4rem, 9vw, 7rem)", letterSpacing: "0.04em" }}
-            aria-hidden="true"
-          >
-            {member.initials}
-          </span>
+          {member.image ? (
+            <Image
+              src={member.image}
+              alt={`${member.name}, ${member.role} at Crafted Studio`}
+              width={1122}
+              height={1402}
+              sizes="(min-width: 992px) 25vw, (min-width: 768px) 50vw, 100vw"
+              className="w-100 h-100 d-block"
+              style={{ objectFit: "cover" }}
+            />
+          ) : (
+            <span
+              className="id-color fw-bold lh-1 d-block"
+              style={{ fontSize: "clamp(4rem, 9vw, 7rem)", letterSpacing: "0.04em" }}
+              aria-hidden="true"
+            >
+              {member.initials}
+            </span>
+          )}
         </div>
 
         <div className="abs px-3 py-4 bottom-0 z-3 w-100 text-center">
