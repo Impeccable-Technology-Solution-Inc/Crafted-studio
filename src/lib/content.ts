@@ -106,7 +106,7 @@ export const serviceMenu: MenuCategory[] = [
       },
       {
         "name": "Bang Trim",
-        "price": "From $15",
+        "price": "$20",
         "duration": "15 min"
       }
     ]
@@ -115,23 +115,8 @@ export const serviceMenu: MenuCategory[] = [
     "title": "Treatments",
     "items": [
       {
-        "name": "Keratin / Protein",
-        "price": "From $200",
-        "duration": "2 hr 30 min"
-      },
-      {
-        "name": "Olaplex Treatment",
-        "price": "From $55",
-        "duration": "1 hr"
-      },
-      {
-        "name": "Permanent Straightening",
-        "price": "From $200",
-        "duration": "1 hr"
-      },
-      {
         "name": "Women's Perm",
-        "price": "From $120",
+        "price": "From $200",
         "duration": "2 hr"
       },
       {
@@ -156,7 +141,7 @@ export const serviceMenu: MenuCategory[] = [
       },
       {
         "name": "Root Touch-Up",
-        "price": "From $80",
+        "price": "From $150",
         "duration": "1 hr 30 min"
       },
       {
